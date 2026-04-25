@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Filmagens Aéreas com Drone</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div id="intro-preloader" class="intro-preloader">
+        <div class="intro-content">
+            <div class="intro-logo-container">
+                <svg class="intro-symbol" width="64" height="64" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="2" y="2" width="8" height="8" fill="currentColor"></rect>
+                    <rect x="14" y="2" width="8" height="8" fill="currentColor"></rect>
+                    <rect x="2" y="14" width="8" height="8" fill="currentColor"></rect>
+                    <circle cx="18" cy="18" r="4" fill="#ea361a"></circle>
+                </svg>
+                <div class="intro-text-mask">
+                    <span class="intro-text">AERO</span>
+                </div>
+            </div>
+        </div>
+        <div class="intro-wipe"></div>
+    </div>
+
+    <main class="hero-section" id="hero">
+        <!-- fundo animado -->
+        <canvas id="hero-canvas" class="hero-canvas-bg"></canvas>
+
+        <!-- camadas de contraste -->
+        <div class="hero-scrim hero-scrim-left" id="scrim-left"></div>
+        <div class="hero-scrim hero-scrim-right" id="scrim-right" style="opacity: 0;"></div>
+        <div class="hero-scrim hero-scrim-bottom"></div>
+
+        <!-- navegação -->
+        <nav class="top-nav floating-nav">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="2" y="2" width="8" height="8" fill="currentColor"></rect>
+                    <rect x="14" y="2" width="8" height="8" fill="currentColor"></rect>
+                    <rect x="2" y="14" width="8" height="8" fill="currentColor"></rect>
+                    <circle cx="18" cy="18" r="4" fill="#ea361a"></circle>
+                </svg>
+                <span>AERO</span>
+            </div>
+
+            <div class="nav-links">
+                <a href="#servicos">Serviços</a>
+                <a href="#portfolio">Projetos</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#contato">Contato</a>
+            </div>
+        </nav>
+
+        <!-- camada de conteúdo -->
+        <div class="hero-content-layer">
+            <div class="scene-copy-layer">
+                <!-- Cena 1 -->
+                <article class="scene-copy scene-copy-left is-active" data-scene="0">
+                    <span class="scene-kicker">CAPTAÇÃO AÉREA PARA EVENTOS</span>
+                    <h1 class="scene-title">
+                        O drone entra em cena<br />
+                        antes mesmo do evento começar.
+                    </h1>
+                    <p class="scene-description">
+                        Filmagens aéreas para festas, casamentos, shows e experiências ao vivo,
+                        com imagens que dão escala, emoção e impacto logo no primeiro olhar.
+                    </p>
+                </article>
+
+                <!-- Cena 2 -->
+                <article class="scene-copy scene-copy-right" data-scene="1">
+                    <span class="scene-kicker">MOVIMENTO, ENERGIA E PRESENÇA</span>
+                    <h2 class="scene-title" style="font-size: clamp(2.2rem, 4vw, 4.5rem);">
+                        Cada movimento em sincronia com a energia do público.
+                    </h2>
+                    <p class="scene-description">
+                        Uma narrativa aérea imersiva que conecta palco, cenário e a verdadeira atmosfera do evento.
+                    </p>
+                    <div class="scene-actions">
+                        <a href="#portfolio" class="btn-secondary">VER EXEMPLOS</a>
+                    </div>
+                </article>
+
+                <!-- Cena 3 -->
+                <article class="scene-copy scene-copy-left" data-scene="2">
+                    <span class="scene-kicker">RODOVIAS, OBRAS E GRANDES ÁREAS</span>
+                    <h2 class="scene-title">
+                        Mais visão para registrar<br />
+                        espaços que o solo não alcança.
+                    </h2>
+                    <p class="scene-description">
+                        Produções com drone para rodovias, infraestrutura, obras e inspeções visuais,
+                        mostrando contexto, extensão e leitura espacial com muito mais clareza.
+                    </p>
+                </article>
+
+                <!-- Cena 4 -->
+                <article class="scene-copy scene-copy-right" data-scene="3">
+                    <span class="scene-kicker">CONTEÚDO PREMIUM PARA MARCAS</span>
+                    <h2 class="scene-title">
+                        Imagens aéreas que elevam<br />
+                        campanhas e produções.
+                    </h2>
+                    <p class="scene-description">
+                        De ativações a materiais institucionais, criamos cenas com linguagem
+                        cinematográfica para marcas que querem parecer maiores, mais modernas e memoráveis.
+                    </p>
+                </article>
+
+                <!-- Cena 5 -->
+                <article class="scene-copy scene-copy-left" data-scene="4">
+                    <span class="scene-kicker">SUA HISTÓRIA VISTA DO ALTO</span>
+                    <h2 class="scene-title">
+                        Eventos<br> e produções com <br> outro nível <br> de impacto.
+                    </h2>
+                    <p class="scene-description">
+                        Captação de escala e emoção com segurança, direção visual e acabamento profissional.
+                    </p>
+                </article>
+            </div>
+
+            <!-- wrapper status + cta -->
+            <div class="status-wrapper">
+                <div class="overlay-card status-card glass-panel dark-glass">
+                    <div class="status-header">
+                        <span class="dot active"></span>
+                        <span data-status-title>Captação ativa</span>
+                    </div>
+
+                    <div class="status-details">
+                        <div class="stat-item">
+                            <span class="stat-label">Cena</span>
+                            <span class="stat-val" data-scene-indicator>01 / 05</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Modo</span>
+                            <span class="stat-val" data-mode-indicator>Evento</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Sinal</span>
+                            <span class="stat-val text-green">Estável</span>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#contato" class="btn-primary btn-small status-cta">SOLICITAR ORÇAMENTO</a>
+            </div>
+
+            <!-- ponto do drone + label juntos -->
+            <div class="drone-point" id="drone-point">
+                <div class="waypoint-marker">
+                    <div class="waypoint-pulse"></div>
+                    <div class="waypoint-dot"></div>
+                </div>
+
+                <div class="overlay-card drone-label glass-panel dark-glass">
+                    <div class="drone-id" data-drone-title>DRONE 01</div>
+                    <div class="drone-stats">
+                        <div data-drone-alt>Alt: 180 m</div>
+                        <div data-drone-speed>Spd: 36 km/h</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- barra inferior -->
+            <div class="bottom-strip floating-strip dark-glass glass-panel">
+                <div class="strip-block left-block">
+                    <div class="rating-highlight text-white">4.9 / 5</div>
+                    <div class="trust-text text-light">
+                        <strong>Filmagens que valorizam o momento.</strong>
+                        <p>Eventos, festas, rodovias e produções com direção aérea profissional.</p>
+                    </div>
+                </div>
+
+                <div class="strip-block center-block">
+                    <div class="feature-label" data-feature-label>EVENTOS • FESTAS • RODOVIAS</div>
+                    <div class="feature-content text-white">
+                        <h3 data-feature-title>Do impacto visual à leitura completa da cena.</h3>
+                        <p class="text-light" data-feature-description>
+                            Acompanhamos o percurso da narrativa com imagens aéreas pensadas para mostrar escala, emoção
+                            e contexto.
+                        </p>
+                        <a href="#portfolio" class="secondary-link text-white">
+                            VER PORTFÓLIO <span class="arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="strip-block right-block">
+                    <div class="preview-card">
+                        <img src="0-1/Firefly Generate a realistic aerial drone transition from image A to image B.__The shot begins locke_045.jpg"
+                            alt="Preview da filmagem aérea" class="preview-thumb" />
+                        <div class="play-btn" aria-hidden="true">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
+                                <path d="M8 5v14l11-7z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- AUTORIDADE -->
+    <section class="authority-section section-shell">
+        <div class="container authority-grid">
+            <div class="section-eyebrow js-fade-up">DIREÇÃO AÉREA • OPERAÇÃO • IMPACTO VISUAL</div>
+
+            <div class="authority-intro">
+                <h2 class="section-title js-reveal-lines">
+                    Captação aérea com linguagem premium para negócios, eventos e grandes operações.
+                </h2>
+            </div>
+
+            <div class="authority-cards">
+                <article class="authority-card">
+                    <h3 class="js-fade-up">Visão cinematográfica</h3>
+                    <p class="js-fade-up">
+                        Cada captação é pensada para valorizar escala, movimento, atmosfera e presença.
+                    </p>
+                </article>
+
+                <article class="authority-card">
+                    <h3 class="js-fade-up">Operação profissional</h3>
+                    <p class="js-fade-up">
+                        Planejamento, segurança, direção e execução alinhados ao objetivo real do projeto.
+                    </p>
+                </article>
+
+                <article class="authority-card">
+                    <h3 class="js-fade-up">Entrega que vende</h3>
+                    <p class="js-fade-up">
+                        Imagens que fortalecem marcas, documentam operações e elevam a percepção do cliente.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVIÇOS / SEGMENTOS -->
+    <section id="servicos" class="services-section section-shell">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow js-fade-up">SEGMENTOS ATENDIDOS</span>
+                    <h2 class="section-title js-reveal-lines">Soluções aéreas para diferentes contextos.</h2>
+                </div>
+
+            </div>
+
+            <div class="carousel-shell services-carousel-shell">
+                <button class="carousel-nav carousel-prev" type="button" data-carousel-prev="services"
+                    aria-label="Anterior">
+                    <span>←</span>
+                </button>
+
+                <div class="carousel-viewport" data-carousel="services">
+                    <div class="carousel-track">
+                        <article class="service-card">
+                            <div class="service-card-media">
+                                <img src="casamento.webp" alt="Captação aérea para eventos" loading="lazy"
+                                    decoding="async" />
+                            </div>
+                            <div class="service-card-body">
+                                <span class="card-kicker">EVENTOS E FESTAS</span>
+                                <h3 class="js-fade-up">Captação para momentos que pedem impacto logo na abertura.</h3>
+                                <p class="js-fade-up">Imagens aéreas para casamentos, festas, shows e experiências ao
+                                    vivo com mais escala e emoção.</p>
+
+                                <div class="service-actions js-fade-up">
+                                    <a href="#contato" class="btn-secondary btn-service">Fale conosco</a>
+                                    <button type="button" class="btn-expand" aria-label="Ver mais detalhes">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <template class="service-modal-data">
+                                    <div class="modal-data-gallery">
+                                        <img src="images/casamento/casamento.webp" alt="Foto 1">
+                                        <img src="images/casamento/casamento-drone1.jpg" alt="Foto 2">
+                                        <img src="images/casamento/casamento-drone2.jpg" alt="Foto 3">
+                                        <img src="images/casamento/casamento3.jpg" alt="Foto 4">
+                                        <img src="images/casamento/casamento%204.jpg" alt="Foto 5">
+                                        <img src="images/casamento/casamento5.jpg" alt="Foto 6">
+                                        <img src="images/casamento/casamento6.jpg" alt="Foto 7">
+                                    </div>
+                                    <div class="modal-data-title">Eventos e Festas: Visão que Impressiona</div>
+                                    <div class="modal-data-desc">O acompanhamento aéreo perfeito para casamentos, shows
+                                        e grandes eventos. Captamos cada momento com linguagem cinematográfica,
+                                        garantindo que a escala e a emoção do seu evento sejam eternizadas de ângulos
+                                        impossíveis em solo.</div>
+                                    <ul class="modal-data-list">
+                                        <li>Cobertura completa de shows e festivais com drones de alta precisão.</li>
+                                        <li>Imagens de alto impacto e estabilidade para casamentos ao ar livre.</li>
+                                        <li>Operação segura e discreta, sem interferir na experiência do público.</li>
+                                        <li>Cenas dinâmicas que valorizam a estrutura e o cenário do evento.</li>
+                                    </ul>
+                                </template>
+                            </div>
+                        </article>
+
+                        <article class="service-card">
+                            <div class="service-card-media">
+                                <img src="marcas.webp" alt="Captação aérea para marcas" loading="lazy"
+                                    decoding="async" />
+                            </div>
+                            <div class="service-card-body">
+                                <span class="card-kicker">MARCAS E CAMPANHAS</span>
+                                <h3 class="js-fade-up">Conteúdo visual para elevar percepção de marca e lançamento.</h3>
+                                <p class="js-fade-up">Produções aéreas para campanhas, ativações, institucionais e peças
+                                    promocionais.</p>
+
+                                <div class="service-actions js-fade-up">
+                                    <a href="#contato" class="btn-secondary btn-service">Fale conosco</a>
+                                    <button type="button" class="btn-expand" aria-label="Ver mais detalhes">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <template class="service-modal-data">
+                                    <div class="modal-data-gallery">
+                                        <img src="images/marcas/marcas.webp" alt="Foto 1">
+                                        <img src="images/marcas/marcas1.jpg" alt="Foto 2">
+                                        <img src="images/marcas/marcas2.jpg" alt="Foto 3">
+                                        <img src="images/marcas/marcas3.jpg" alt="Foto 4">
+                                        <img src="images/marcas/marcas4.jpg" alt="Foto 5">
+                                        <img src="images/marcas/marcas5.jpg" alt="Foto 6">
+                                        <img src="images/marcas/marcas6.jpg" alt="Foto 7">
+                                    </div>
+                                    <div class="modal-data-title">Marcas e Campanhas: Posicionamento Premium</div>
+                                    <div class="modal-data-desc">Imagens que comunicam inovação e grandeza. Produzimos
+                                        cenas aéreas sob medida para comerciais, lançamentos de produtos e materiais
+                                        institucionais de alto padrão.</div>
+                                    <ul class="modal-data-list">
+                                        <li>Captação cinematográfica alinhada ao briefing da agência.</li>
+                                        <li>Destaque para escala e grandiosidade em vídeos institucionais.</li>
+                                        <li>Material pronto para color grading e finalização premium.</li>
+                                        <li>Atuação em ativações de marca e experiências ao ar livre.</li>
+                                    </ul>
+                                </template>
+                            </div>
+                        </article>
+
+                        <article class="service-card">
+                            <div class="service-card-media">
+                                <img src="rodovias.webp" alt="Captação aérea para rodovias" loading="lazy"
+                                    decoding="async" />
+                            </div>
+                            <div class="service-card-body">
+                                <span class="card-kicker">RODOVIAS E INFRA</span>
+                                <h3 class="js-fade-up">Leitura aérea de extensão, contexto e operação.</h3>
+                                <p class="js-fade-up">Registros visuais para rodovias, concessões, infraestrutura e
+                                    grandes áreas operacionais.</p>
+
+                                <div class="service-actions js-fade-up">
+                                    <a href="#contato" class="btn-secondary btn-service">Fale conosco</a>
+                                    <button type="button" class="btn-expand" aria-label="Ver mais detalhes">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <template class="service-modal-data">
+                                    <div class="modal-data-gallery">
+                                        <img src="images/rodovias/rodovias.webp" alt="Foto 1">
+                                        <img src="images/rodovias/rodovias%20(1).jpg" alt="Foto 2">
+                                        <img src="images/rodovias/rodovias%20(2).jpg" alt="Foto 3">
+                                        <img src="images/rodovias/rodovias%20(3).jpg" alt="Foto 4">
+                                        <img src="images/rodovias/rodovias%20(4).jpg" alt="Foto 5">
+                                        <img src="images/rodovias/rodovias%20(5).jpg" alt="Foto 6">
+                                        <img src="images/rodovias/rodovias%20(6).jpg" alt="Foto 7">
+                                    </div>
+                                    <div class="modal-data-title">Rodovias e Infraestrutura</div>
+                                    <div class="modal-data-desc">Soluções visuais que entregam clareza e contexto para
+                                        áreas de grande extensão. Essencial para documentação, acompanhamento e
+                                        apresentação de concessões e grandes obras.</div>
+                                    <ul class="modal-data-list">
+                                        <li>Sobrevoos fluidos e estabilizados para leitura completa de trechos.</li>
+                                        <li>Acompanhamento de avanço físico de obras lineares.</li>
+                                        <li>Imagens focadas em contexto técnico e geográfico.</li>
+                                        <li>Material padronizado para relatórios executivos e apresentações.</li>
+                                    </ul>
+                                </template>
+                            </div>
+                        </article>
+
+                        <article class="service-card">
+                            <div class="service-card-media">
+                                <img src="obras.webp" alt="Captação aérea para obras" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="service-card-body">
+                                <span class="card-kicker">OBRAS E GRANDES ÁREAS</span>
+                                <h3 class="js-fade-up">Mais clareza para apresentar evolução, escala e contexto.</h3>
+                                <p class="js-fade-up">Filmagens para obras, loteamentos, canteiros, empreendimentos e
+                                    documentação visual.</p>
+
+                                <div class="service-actions js-fade-up">
+                                    <a href="#contato" class="btn-secondary btn-service">Fale conosco</a>
+                                    <button type="button" class="btn-expand" aria-label="Ver mais detalhes">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <template class="service-modal-data">
+                                    <div class="modal-data-gallery">
+                                        <img src="images/obras/obras.webp" alt="Foto 1">
+                                        <img src="images/obras/obras%20(1).jpg" alt="Foto 2">
+                                        <img src="images/obras/obras%20(2).jpg" alt="Foto 3">
+                                        <img src="images/obras/obras%20(3).jpg" alt="Foto 4">
+                                        <img src="images/obras/obras%20(4).jpg" alt="Foto 5">
+                                        <img src="images/obras/obras%20(5).jpg" alt="Foto 6">
+                                        <img src="images/obras/obras%20(6).jpg" alt="Foto 7">
+                                    </div>
+                                    <div class="modal-data-title">Obras e Grandes Áreas</div>
+                                    <div class="modal-data-desc">Uma visão que ajuda a enxergar evolução, planejamento e
+                                        escala. Transformamos canteiros de obras em cenas dinâmicas, aliando estética e
+                                        informação visual clara.</div>
+                                    <ul class="modal-data-list">
+                                        <li>Registro periódico da evolução da obra (Timelapse e Hyperlapse aéreo).</li>
+                                        <li>Imagens panorâmicas que evidenciam o tamanho do empreendimento.</li>
+                                        <li>Documentação visual para prestação de contas com stakeholders.</li>
+                                        <li>Rotas de voo predefinidas para captação consistente.</li>
+                                    </ul>
+                                </template>
+                            </div>
+                        </article>
+
+                        <article class="service-card">
+                            <div class="service-card-media">
+                                <img src="imobi.webp" alt="Captação aérea para imobiliário" loading="lazy"
+                                    decoding="async" />
+                            </div>
+                            <div class="service-card-body">
+                                <span class="card-kicker">IMOBILIÁRIO E EMPREENDIMENTOS</span>
+                                <h3 class="js-fade-up">Imagens que ajudam o cliente a enxergar entorno e valor.</h3>
+                                <p class="js-fade-up">Captação aérea para apresentação de empreendimentos, terrenos e
+                                    ativos imobiliários.</p>
+
+                                <div class="service-actions js-fade-up">
+                                    <a href="#contato" class="btn-secondary btn-service">Fale conosco</a>
+                                    <button type="button" class="btn-expand" aria-label="Ver mais detalhes">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <template class="service-modal-data">
+                                    <div class="modal-data-gallery">
+                                        <img src="images/imobi/imobi.webp" alt="Foto 1">
+                                        <img src="images/imobi/imobi%20(1).jpg" alt="Foto 2">
+                                        <img src="images/imobi/imobi%20(2).jpg" alt="Foto 3">
+                                        <img src="images/imobi/imobi%20(3).jpg" alt="Foto 4">
+                                        <img src="images/imobi/imobi%20(4).jpg" alt="Foto 5">
+                                        <img src="images/imobi/imobi%20(5).jpg" alt="Foto 6">
+                                        <img src="images/imobi/imobi%20(6).jpg" alt="Foto 7">
+                                    </div>
+                                    <div class="modal-data-title">Imobiliário e Empreendimentos</div>
+                                    <div class="modal-data-desc">Venda mais rápido entregando clareza de entorno e
+                                        valorização do imóvel. A vista aérea é fundamental para ancorar grandes ativos
+                                        no mercado imobiliário.</div>
+                                    <ul class="modal-data-list">
+                                        <li>Apresentação clara de vizinhança, vias de acesso e infraestrutura.</li>
+                                        <li>Simulação de vista por andar (antes da construção subir).</li>
+                                        <li>Destaque de áreas de lazer e fachada com luz natural valorizada.</li>
+                                        <li>Material decisivo para corretores e campanhas de lançamento.</li>
+                                    </ul>
+                                </template>
+                            </div>
+                        </article>
+
+                        <article class="service-card">
+                            <div class="service-card-media">
+                                <img src="projetos.webp" alt="Produções especiais com drone" loading="lazy"
+                                    decoding="async" />
+                            </div>
+                            <div class="service-card-body">
+                                <span class="card-kicker">PRODUÇÕES ESPECIAIS</span>
+                                <h3 class="js-fade-up">Uma operação flexível para projetos que exigem assinatura visual.
+                                </h3>
+                                <p class="js-fade-up">Captações sob medida para produtoras, experiências de marca e
+                                    materiais premium.</p>
+
+                                <div class="service-actions js-fade-up">
+                                    <a href="#contato" class="btn-secondary btn-service">Fale conosco</a>
+                                    <button type="button" class="btn-expand" aria-label="Ver mais detalhes">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <template class="service-modal-data">
+                                    <div class="modal-data-gallery">
+                                        <img src="images/projetos/projetos.webp" alt="Foto 1">
+                                        <img src="images/projetos/projetos%20(1).jpg" alt="Foto 2">
+                                        <img src="images/projetos/projetos%20(2).jpg" alt="Foto 3">
+                                        <img src="images/projetos/projetos%20(3).jpg" alt="Foto 4">
+                                        <img src="images/projetos/projetos%20(4).jpg" alt="Foto 5">
+                                        <img src="images/projetos/projetos%20(5).jpg" alt="Foto 6">
+                                        <img src="images/projetos/projetos%20(6).jpg" alt="Foto 7">
+                                    </div>
+                                    <div class="modal-data-title">Produções Especiais</div>
+                                    <div class="modal-data-desc">Sua ideia, executada do alto com técnica e perfeição.
+                                        Criamos operações de voo sob medida para projetos que saem do padrão e exigem
+                                        assinatura visual única.</div>
+                                    <ul class="modal-data-list">
+                                        <li>Vôos em espaços complexos e locações não convencionais.</li>
+                                        <li>Suporte e parceria com produtoras e agências criativas.</li>
+                                        <li>Integração de movimentos aéreos precisos em storytelling imersivo.</li>
+                                        <li>Filmagens noturnas e cenários com baixa luminosidade.</li>
+                                    </ul>
+                                </template>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <button class="carousel-nav carousel-next" type="button" data-carousel-next="services"
+                    aria-label="Próximo">
+                    <span>→</span>
+                </button>
+            </div>
+
+
+            <div class="partners-marquee-wrap js-fade-up" aria-label="Marcas e segmentos atendidos">
+                <div class="partners-marquee-head">
+                    <span class="section-eyebrow partners-eyebrow">MARCAS, SETORES E PROJETOS</span>
+
+                </div>
+
+                <div class="partners-marquee" data-marquee>
+                    <div class="partners-track">
+                        <div class="partner-pill partner-marriott">
+                            <div class="partner-logo-frame">
+                                <img src="images/marriot.png" alt="Marriott International" class="partner-logo"
+                                    loading="lazy" decoding="async" />
+                            </div>
+                        </div>
+
+                        <div class="partner-pill partner-hilton">
+                            <div class="partner-logo-frame">
+                                <img src="images/hilton.png" alt="Hilton" class="partner-logo" loading="lazy"
+                                    decoding="async" />
+                            </div>
+                        </div>
+
+                        <div class="partner-pill partner-mgm">
+                            <div class="partner-logo-frame">
+                                <img src="images/mgm.png" alt="MGM Resorts" class="partner-logo" loading="lazy"
+                                    decoding="async" />
+                            </div>
+                        </div>
+
+                        <div class="partner-pill partner-lennar">
+                            <div class="partner-logo-frame">
+                                <img src="images/lennar.png" alt="Lennar" class="partner-logo" loading="lazy"
+                                    decoding="async" />
+                            </div>
+                        </div>
+
+                        <div class="partner-pill partner-toll">
+                            <div class="partner-logo-frame">
+                                <img src="images/tool.png" alt="Toll Brothers" class="partner-logo" loading="lazy"
+                                    decoding="async" />
+                            </div>
+                        </div>
+
+                        <div class="partner-pill partner-horton">
+                            <div class="partner-logo-frame">
+                                <img src="images/horton.png" alt="D.R. Horton" class="partner-logo" loading="lazy"
+                                    decoding="async" />
+                            </div>
+                        </div>
+
+                        <div class="partner-pill partner-cbre">
+                            <div class="partner-logo-frame">
+                                <img src="images/cbre.png" alt="CBRE" class="partner-logo" loading="lazy"
+                                    decoding="async" />
+                            </div>
+                        </div>
+
+                        <div class="partner-pill partner-prologis">
+                            <div class="partner-logo-frame">
+                                <img src="images/prolo.png" alt="Prologis" class="partner-logo" loading="lazy"
+                                    decoding="async" />
+                            </div>
+                        </div>
+
+                        <div class="partner-pill partner-aecom">
+                            <div class="partner-logo-frame">
+                                <img src="images/aecom.png" alt="AECOM" class="partner-logo" loading="lazy"
+                                    decoding="async" />
+                            </div>
+                        </div>
+
+                        <div class="partner-pill partner-bechtel">
+                            <div class="partner-logo-frame">
+                                <img src="images/brechtel.png" alt="Bechtel" class="partner-logo" loading="lazy"
+                                    decoding="async" />
+                            </div>
+                        </div>
+
+                        <!-- duplicado para loop contínuo -->
+                        <div class="partner-pill partner-marriott" aria-hidden="true">
+                            <div class="partner-logo-frame">
+                                <img src="images/marriot.png" alt="" class="partner-logo" loading="lazy"
+                                    decoding="async" />
+                            </div>
+                        </div>
+
+                        <div class="partner-pill partner-hilton" aria-hidden="true">
+                            <div class="partner-logo-frame">
+                                <img src="images/hilton.png" alt="" class="partner-logo" loading="lazy"
+                                    decoding="async" />
+                            </div>
+                        </div>
+
+                        <div class="partner-pill partner-mgm" aria-hidden="true">
+                            <div class="partner-logo-frame">
+                                <img src="images/mgm.png" alt="" class="partner-logo" loading="lazy" decoding="async" />
+                            </div>
+                        </div>
+
+                        <div class="partner-pill partner-lennar" aria-hidden="true">
+                            <div class="partner-logo-frame">
+                                <img src="images/lennar.png" alt="" class="partner-logo" loading="lazy"
+                                    decoding="async" />
+                            </div>
+                        </div>
+
+                        <div class="partner-pill partner-toll" aria-hidden="true">
+                            <div class="partner-logo-frame">
+                                <img src="images/tool.png" alt="" class="partner-logo" loading="lazy"
+                                    decoding="async" />
+                            </div>
+                        </div>
+
+                        <div class="partner-pill partner-horton" aria-hidden="true">
+                            <div class="partner-logo-frame">
+                                <img src="images/horton.png" alt="" class="partner-logo" loading="lazy"
+                                    decoding="async" />
+                            </div>
+                        </div>
+
+                        <div class="partner-pill partner-cbre" aria-hidden="true">
+                            <div class="partner-logo-frame">
+                                <img src="images/cbre.png" alt="" class="partner-logo" loading="lazy"
+                                    decoding="async" />
+                            </div>
+                        </div>
+
+                        <div class="partner-pill partner-prologis" aria-hidden="true">
+                            <div class="partner-logo-frame">
+                                <img src="images/prolo.png" alt="" class="partner-logo" loading="lazy"
+                                    decoding="async" />
+                            </div>
+                        </div>
+
+                        <div class="partner-pill partner-aecom" aria-hidden="true">
+                            <div class="partner-logo-frame">
+                                <img src="images/aecom.png" alt="" class="partner-logo" loading="lazy"
+                                    decoding="async" />
+                            </div>
+                        </div>
+
+                        <div class="partner-pill partner-bechtel" aria-hidden="true">
+                            <div class="partner-logo-frame">
+                                <img src="images/brechtel.png" alt="" class="partner-logo" loading="lazy"
+                                    decoding="async" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O QUE ENTREGAMOS -->
+    <section class="deliverables-section section-shell">
+        <div class="container">
+            <div class="section-heading deliverables-heading">
+                <div class="deliverables-heading-text">
+                    <span class="section-eyebrow js-fade-up">O QUE ENTREGAMOS</span>
+                    <h2 class="section-title js-reveal-lines">Mais do que imagens bonitas: entregas que valorizam o
+                        projeto.</h2>
+                </div>
+                <div class="deliverables-video-wrapper js-fade-up">
+                    <video src="video-drone.webm" autoplay muted loop playsinline preload="metadata"
+                        class="drone-anim-video"></video>
+                </div>
+            </div>
+
+            <div class="deliverables-grid">
+                <article class="deliverable-card" data-num="01">
+                    <h3 class="js-fade-up">Captação aérea de alto impacto</h3>
+                    <p class="js-fade-up">
+                        Imagens pensadas para impressionar desde o primeiro frame, com leitura de escala e presença.
+                    </p>
+                </article>
+
+                <article class="deliverable-card" data-num="02">
+                    <h3 class="js-fade-up">Registro de grandes áreas e operações</h3>
+                    <p class="js-fade-up">
+                        Uma visão que ajuda a mostrar contexto, extensão e organização de forma muito mais clara.
+                    </p>
+                </article>
+
+                <article class="deliverable-card" data-num="03">
+                    <h3 class="js-fade-up">Conteúdo para campanhas e posicionamento</h3>
+                    <p class="js-fade-up">
+                        Cenas aéreas que elevam a percepção de marca, lançamento e material institucional.
+                    </p>
+                </article>
+
+                <article class="deliverable-card" data-num="04">
+                    <h3 class="js-fade-up">Material visual para apresentação e vendas</h3>
+                    <p class="js-fade-up">
+                        Produções que ajudam empresas a comunicar melhor seus projetos, ativos e operações.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- CASES -->
+    <section id="portfolio" class="cases-section section-shell">
+        <div class="container cases-layout">
+            <div class="cases-content-side">
+                <div class="sticky-content">
+                    <span class="section-eyebrow js-fade-up">PROJETOS EM DESTAQUE</span>
+                    <h2 class="section-title js-reveal-lines">Cases que mostram aplicação real e resultado visual.</h2>
+                    <p class="cases-desc js-fade-up">Em vez de só prometer, essa área mostra como a captação aérea se
+                        adapta a contextos reais.</p>
+                    <div class="cases-actions js-fade-up">
+                        <a href="#portfolio" class="btn-secondary btn-small"
+                            style="display:inline-flex; align-items:center; gap:6px;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 5v14M5 12h14" />
+                            </svg> Explorar cases
+                        </a>
+                        <a href="#contato" class="btn-primary btn-small"
+                            style="display:inline-flex; align-items:center;">Fale conosco</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cases-marquee-side">
+                <!-- Coluna 1: Rola para cima -->
+                <div class="v-marquee-col" style="--duration: 30s; --direction: normal;">
+                    <div class="v-marquee-track">
+                        <!-- Duplicar as cartas para loop infinito -->
+                        <article class="v-case-card">
+                            <div class="v-case-header">
+                                <img src="https://i.pravatar.cc/150?img=11" alt="Guido Thiemann" class="v-case-thumb"
+                                    loading="lazy" decoding="async" />
+                                <div class="v-case-meta">
+                                    <span class="v-case-title">Guido Thiemann</span>
+                                    <span class="v-case-kicker">Managing Director Pushfire</span>
+                                </div>
+                            </div>
+                            <div class="v-case-body">
+                                <p>A captação aérea para nosso evento corporativo mudou tudo. A equipe tem um
+                                    entendimento profundo de como a comunicação visual funciona, captando a escala e a
+                                    energia exatas do público.</p>
+                            </div>
+                        </article>
+
+                        <article class="v-case-card">
+                            <div class="v-case-header">
+                                <img src="https://i.pravatar.cc/150?img=33" alt="Moritz Lamprecht" class="v-case-thumb"
+                                    loading="lazy" decoding="async" />
+                                <div class="v-case-meta">
+                                    <span class="v-case-title">Moritz Lamprecht</span>
+                                    <span class="v-case-kicker">Co-Founder & CEO Ad Specialist</span>
+                                </div>
+                            </div>
+                            <div class="v-case-body">
+                                <p>O material em vídeo é hoje o nosso canal de vendas mais importante. Conseguimos gerar
+                                    múltiplos contratos de 6 dígitos em pouco tempo graças à sofisticação que as imagens
+                                    aéreas trouxeram para a nossa marca.</p>
+                            </div>
+                        </article>
+
+                        <article class="v-case-card">
+                            <div class="v-case-header">
+                                <img src="https://i.pravatar.cc/150?img=68" alt="Daniel Bidmon" class="v-case-thumb"
+                                    loading="lazy" decoding="async" />
+                                <div class="v-case-meta">
+                                    <span class="v-case-title">Daniel Bidmon</span>
+                                    <span class="v-case-kicker">Co-Founder & CEO ECOM HOUSE</span>
+                                </div>
+                            </div>
+                            <div class="v-case-body">
+                                <p>Trabalhando com eles, estou alcançando 100.000 impressões por mês e sistematicamente
+                                    ganhando centenas de novos leads. A leitura que as imagens dão sobre as nossas
+                                    rodovias e infraestrutura é incomparável.</p>
+                            </div>
+                        </article>
+
+                        <!-- CLONE PARA LOOP -->
+                        <article class="v-case-card" aria-hidden="true">
+                            <div class="v-case-header">
+                                <img src="https://i.pravatar.cc/150?img=11" alt="Guido Thiemann" class="v-case-thumb"
+                                    loading="lazy" decoding="async" />
+                                <div class="v-case-meta">
+                                    <span class="v-case-title">Guido Thiemann</span>
+                                    <span class="v-case-kicker">Managing Director Pushfire</span>
+                                </div>
+                            </div>
+                            <div class="v-case-body">
+                                <p>A captação aérea para nosso evento corporativo mudou tudo. A equipe tem um
+                                    entendimento profundo de como a comunicação visual funciona, captando a escala e a
+                                    energia exatas do público.</p>
+                            </div>
+                        </article>
+                        <article class="v-case-card" aria-hidden="true">
+                            <div class="v-case-header">
+                                <img src="https://i.pravatar.cc/150?img=33" alt="Moritz Lamprecht" class="v-case-thumb"
+                                    loading="lazy" decoding="async" />
+                                <div class="v-case-meta">
+                                    <span class="v-case-title">Moritz Lamprecht</span>
+                                    <span class="v-case-kicker">Co-Founder & CEO Ad Specialist</span>
+                                </div>
+                            </div>
+                            <div class="v-case-body">
+                                <p>O material em vídeo é hoje o nosso canal de vendas mais importante. Conseguimos gerar
+                                    múltiplos contratos de 6 dígitos em pouco tempo graças à sofisticação que as imagens
+                                    aéreas trouxeram para a nossa marca.</p>
+                            </div>
+                        </article>
+                        <article class="v-case-card" aria-hidden="true">
+                            <div class="v-case-header">
+                                <img src="https://i.pravatar.cc/150?img=68" alt="Daniel Bidmon" class="v-case-thumb"
+                                    loading="lazy" decoding="async" />
+                                <div class="v-case-meta">
+                                    <span class="v-case-title">Daniel Bidmon</span>
+                                    <span class="v-case-kicker">Co-Founder & CEO ECOM HOUSE</span>
+                                </div>
+                            </div>
+                            <div class="v-case-body">
+                                <p>Trabalhando com eles, estou alcançando 100.000 impressões por mês e sistematicamente
+                                    ganhando centenas de novos leads. A leitura que as imagens dão sobre as nossas
+                                    rodovias e infraestrutura é incomparável.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Coluna 2: Rola para baixo -->
+                <div class="v-marquee-col" style="--duration: 40s; --direction: reverse;">
+                    <div class="v-marquee-track">
+                        <!-- Embaralhar a ordem para a segunda coluna -->
+                        <article class="v-case-card">
+                            <div class="v-case-header">
+                                <img src="https://i.pravatar.cc/150?img=47" alt="Lukas Maria Beilmann"
+                                    class="v-case-thumb" loading="lazy" decoding="async" />
+                                <div class="v-case-meta">
+                                    <span class="v-case-title">Lukas Maria Beilmann</span>
+                                    <span class="v-case-kicker">Co-Founder & CEO Beilmann</span>
+                                </div>
+                            </div>
+                            <div class="v-case-body">
+                                <p>A equipe tem um faro excelente para conteúdo institucional e uma boa compreensão do
+                                    nosso grupo-alvo. Nossas campanhas ganharam muito mais impacto.</p>
+                            </div>
+                        </article>
+
+                        <article class="v-case-card">
+                            <div class="v-case-header">
+                                <img src="https://i.pravatar.cc/150?img=59" alt="Mio" class="v-case-thumb"
+                                    loading="lazy" decoding="async" />
+                                <div class="v-case-meta">
+                                    <span class="v-case-title">Mio</span>
+                                    <span class="v-case-kicker">Founder & CEO Optimates</span>
+                                </div>
+                            </div>
+                            <div class="v-case-body">
+                                <p>Hoje faço quase 100% da minha receita através do nosso material audiovisual, provado
+                                    através das reações dos clientes ao verem as imagens aéreas dos nossos loteamentos.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="v-case-card">
+                            <div class="v-case-header">
+                                <img src="https://i.pravatar.cc/150?img=12" alt="Florian Litterst" class="v-case-thumb"
+                                    loading="lazy" decoding="async" />
+                                <div class="v-case-meta">
+                                    <span class="v-case-title">Florian Litterst</span>
+                                    <span class="v-case-kicker">Founder adsventure</span>
+                                </div>
+                            </div>
+                            <div class="v-case-body">
+                                <p>Nosso funil de conteúdo já causou um impacto massivo. As imagens aéreas ajudaram a
+                                    fechar um ciclo de vendas de 5 meses de forma mais rápida, deixando a infraestrutura
+                                    muito mais clara.</p>
+                            </div>
+                        </article>
+
+                        <!-- CLONE PARA LOOP -->
+                        <article class="v-case-card" aria-hidden="true">
+                            <div class="v-case-header">
+                                <img src="https://i.pravatar.cc/150?img=47" alt="Lukas Maria Beilmann"
+                                    class="v-case-thumb" loading="lazy" decoding="async" />
+                                <div class="v-case-meta">
+                                    <span class="v-case-title">Lukas Maria Beilmann</span>
+                                    <span class="v-case-kicker">Co-Founder & CEO Beilmann</span>
+                                </div>
+                            </div>
+                            <div class="v-case-body">
+                                <p>A equipe tem um faro excelente para conteúdo institucional e uma boa compreensão do
+                                    nosso grupo-alvo. Nossas campanhas ganharam muito mais impacto.</p>
+                            </div>
+                        </article>
+                        <article class="v-case-card" aria-hidden="true">
+                            <div class="v-case-header">
+                                <img src="https://i.pravatar.cc/150?img=59" alt="Mio" class="v-case-thumb"
+                                    loading="lazy" decoding="async" />
+                                <div class="v-case-meta">
+                                    <span class="v-case-title">Mio</span>
+                                    <span class="v-case-kicker">Founder & CEO Optimates</span>
+                                </div>
+                            </div>
+                            <div class="v-case-body">
+                                <p>Hoje faço quase 100% da minha receita através do nosso material audiovisual, provado
+                                    através das reações dos clientes ao verem as imagens aéreas dos nossos loteamentos.
+                                </p>
+                            </div>
+                        </article>
+                        <article class="v-case-card" aria-hidden="true">
+                            <div class="v-case-header">
+                                <img src="https://i.pravatar.cc/150?img=12" alt="Florian Litterst" class="v-case-thumb"
+                                    loading="lazy" decoding="async" />
+                                <div class="v-case-meta">
+                                    <span class="v-case-title">Florian Litterst</span>
+                                    <span class="v-case-kicker">Founder adsventure</span>
+                                </div>
+                            </div>
+                            <div class="v-case-body">
+                                <p>Nosso funil de conteúdo já causou um impacto massivo. As imagens aéreas ajudaram a
+                                    fechar um ciclo de vendas de 5 meses de forma mais rápida, deixando a infraestrutura
+                                    muito mais clara.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESSO -->
+    <section class="process-section section-shell">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow js-fade-up">PROCESSO</span>
+                    <h2 class="section-title js-reveal-lines">Uma operação pensada do briefing à entrega.</h2>
+                </div>
+            </div>
+
+            <div class="process-grid">
+                <div class="process-line-track"></div>
+                <div class="process-line-fill"></div>
+
+                <article class="process-step">
+                    <div class="process-number">
+                        <svg class="process-circle-svg" width="48" height="48" viewBox="0 0 48 48">
+                            <circle class="process-circle-bg" cx="24" cy="24" r="23" fill="none" stroke="currentColor">
+                            </circle>
+                            <circle class="process-circle-path" cx="24" cy="24" r="23" fill="none" stroke="currentColor"
+                                transform="rotate(-90 24 24)"></circle>
+                        </svg>
+                        <span class="process-number-text">01</span>
+                    </div>
+                    <h3 class="js-fade-up">Entendimento do projeto</h3>
+                    <p class="js-fade-up">Alinhamos objetivo, contexto, locação, roteiro visual e expectativa de
+                        entrega.</p>
+                </article>
+
+                <article class="process-step">
+                    <div class="process-number">
+                        <svg class="process-circle-svg" width="48" height="48" viewBox="0 0 48 48">
+                            <circle class="process-circle-bg" cx="24" cy="24" r="23" fill="none" stroke="currentColor">
+                            </circle>
+                            <circle class="process-circle-path" cx="24" cy="24" r="23" fill="none" stroke="currentColor"
+                                transform="rotate(-90 24 24)"></circle>
+                        </svg>
+                        <span class="process-number-text">02</span>
+                    </div>
+                    <h3 class="js-fade-up">Planejamento de captação</h3>
+                    <p class="js-fade-up">Definimos abordagem de voo, timing, enquadramentos e lógica operacional.</p>
+                </article>
+
+                <article class="process-step">
+                    <div class="process-number">
+                        <svg class="process-circle-svg" width="48" height="48" viewBox="0 0 48 48">
+                            <circle class="process-circle-bg" cx="24" cy="24" r="23" fill="none" stroke="currentColor">
+                            </circle>
+                            <circle class="process-circle-path" cx="24" cy="24" r="23" fill="none" stroke="currentColor"
+                                transform="rotate(-90 24 24)"></circle>
+                        </svg>
+                        <span class="process-number-text">03</span>
+                    </div>
+                    <h3 class="js-fade-up">Operação aérea</h3>
+                    <p class="js-fade-up">Executamos a captação com foco em estabilidade, leitura visual e impacto.</p>
+                </article>
+
+                <article class="process-step">
+                    <div class="process-number">
+                        <svg class="process-circle-svg" width="48" height="48" viewBox="0 0 48 48">
+                            <circle class="process-circle-bg" cx="24" cy="24" r="23" fill="none" stroke="currentColor">
+                            </circle>
+                            <circle class="process-circle-path" cx="24" cy="24" r="23" fill="none" stroke="currentColor"
+                                transform="rotate(-90 24 24)"></circle>
+                        </svg>
+                        <span class="process-number-text">04</span>
+                    </div>
+                    <h3 class="js-fade-up">Curadoria e edição</h3>
+                    <p class="js-fade-up">Selecionamos os melhores momentos e refinamos o material final.</p>
+                </article>
+
+                <article class="process-step">
+                    <div class="process-number">
+                        <svg class="process-circle-svg" width="48" height="48" viewBox="0 0 48 48">
+                            <circle class="process-circle-bg" cx="24" cy="24" r="23" fill="none" stroke="currentColor">
+                            </circle>
+                            <circle class="process-circle-path" cx="24" cy="24" r="23" fill="none" stroke="currentColor"
+                                transform="rotate(-90 24 24)"></circle>
+                        </svg>
+                        <span class="process-number-text">05</span>
+                    </div>
+                    <h3 class="js-fade-up">Entrega final</h3>
+                    <p class="js-fade-up">Organizamos os arquivos para uso em apresentação, marketing ou documentação.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSTITUCIONAL -->
+    <section id="sobre" class="institutional-section section-shell">
+        <div class="container institutional-grid">
+            <div class="institutional-copy">
+                <span class="section-eyebrow js-fade-up">SOBRE A MARCA</span>
+                <h2 class="section-title js-reveal-lines">Uma linguagem aérea pensada para valorizar o que está em jogo.
+                </h2>
+                <p class="js-fade-up">
+                    Mais do que captar imagens bonitas, nosso trabalho é construir cenas que ajudem marcas, eventos e
+                    operações a serem percebidos com mais clareza, escala e valor. Unimos planejamento, leitura visual e
+                    execução técnica para entregar materiais que realmente fortalecem a apresentação do projeto.
+                </p>
+                <a href="#contato" class="btn-primary btn-large js-fade-up">FALAR COM A EQUIPE</a>
+            </div>
+
+            <div class="institutional-media js-fade-up">
+                <img src="images/operator.jpg" alt="Captação aérea premium" loading="lazy" decoding="async" />
+            </div>
+        </div>
+    </section>
+
+    <!-- PROVA SOCIAL -->
+    <section class="proof-section section-shell">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow js-fade-up">CONFIANÇA E POSICIONAMENTO</span>
+                    <h2 class="section-title js-reveal-lines">Captação aérea para projetos que precisam parecer tão
+                        fortes quanto são.</h2>
+                </div>
+            </div>
+
+            <div class="proof-grid">
+                <article class="proof-card">
+                    <h3 class="js-fade-up">Eventos e experiências</h3>
+                    <p class="js-fade-up">Registros que ampliam atmosfera, público e percepção do acontecimento.</p>
+                </article>
+
+                <article class="proof-card">
+                    <h3 class="js-fade-up">Infraestrutura e rodovias</h3>
+                    <p class="js-fade-up">Captação com leitura espacial mais clara para áreas extensas e operações
+                        visuais.</p>
+                </article>
+
+                <article class="proof-card">
+                    <h3 class="js-fade-up">Marcas e produtoras</h3>
+                    <p class="js-fade-up">Conteúdo com linguagem mais refinada para campanhas, ativações e materiais
+                        premium.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CTA FINAL -->
+    <section id="contato" class="final-cta-section">
+
+
+        <div class="container cta-inner">
+            <div class="cta-copy">
+                <span class="section-eyebrow cta-eyebrow js-fade-up">PRÓXIMO PASSO</span>
+
+                <h2 class="section-title cta-title js-reveal-lines">
+                    Seu projeto merece ser visto de outro nível.
+                </h2>
+                <p class="cta-desc js-fade-up">
+                    Vamos criar uma captação aérea à altura da sua marca, evento, operação ou produção.
+                </p>
+
+                <div class="final-cta-actions js-fade-up">
+                    <a href="https://wa.me/5500000000000" class="btn-primary btn-large" target="_blank"
+                        rel="noreferrer">
+                        SOLICITAR ORÇAMENTO
+                    </a>
+
+                    <a href="mailto:contato@seudominio.com" class="btn-secondary btn-large">
+                        CONTATO POR E-MAIL
+                    </a>
+                </div>
+            </div>
+
+            <div class="cta-simulator">
+                <div class="step-indicator" id="dots">
+                    <button class="sim-reset" id="sim-reset" onclick="resetSim()">↺ Refazer</button>
+                    <div class="step-dot" id="d0"></div>
+                    <div class="step-dot" id="d1"></div>
+                    <div class="step-dot" id="d2"></div>
+                </div>
+
+                <div class="sim-label" id="step-label">Passo 1 de 3</div>
+
+                <div id="step0">
+                    <div class="sim-title">Qual o tipo do projeto?</div>
+                    <div class="opt-grid" id="tipo-grid">
+                        <div class="opt" data-val="evento" onclick="pick('tipo',this)">🎪 Evento / Festa</div>
+                        <div class="opt" data-val="rodovia" onclick="pick('tipo',this)">🛣️ Rodovia / Obra</div>
+                        <div class="opt" data-val="marca" onclick="pick('tipo',this)">🎬 Marca / Campanha</div>
+                        <div class="opt" data-val="imovel" onclick="pick('tipo',this)">🏗️ Imóvel / Empreend.</div>
+                        <div class="opt" data-val="especial" onclick="pick('tipo',this)">✦ Produção especial</div>
+                        <div class="opt" data-val="outro" onclick="pick('tipo',this)">··· Outro</div>
+                    </div>
+                </div>
+
+                <div id="step1" style="display:none">
+                    <div class="sim-title">Qual o porte da captação?</div>
+                    <div class="opt-grid">
+                        <div class="opt" data-val="pequeno" onclick="pick('porte',this)">
+                            <strong>Pequeno</strong><span>até 2h / 1 local</span>
+                        </div>
+                        <div class="opt" data-val="medio" onclick="pick('porte',this)">
+                            <strong>Médio</strong><span>meio dia / 1–2 locais</span>
+                        </div>
+                        <div class="opt" data-val="grande" onclick="pick('porte',this)">
+                            <strong>Grande</strong><span>dia inteiro / multi</span>
+                        </div>
+                        <div class="opt" data-val="recorrente" onclick="pick('porte',this)">
+                            <strong>Recorrente</strong><span>mensal / contrato</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="step2" style="display:none">
+                    <div class="sim-title">Quando você precisa?</div>
+                    <div class="opt-grid opt-grid--3">
+                        <div class="opt" data-val="urgente" onclick="pick('urg',this)">
+                            <strong>Urgente</strong><span>&lt;7 dias</span>
+                        </div>
+                        <div class="opt" data-val="normal" onclick="pick('urg',this)">
+                            <strong>Normal</strong><span>2–4 semanas</span>
+                        </div>
+                        <div class="opt" data-val="flex" onclick="pick('urg',this)">
+                            <strong>Flexível</strong><span>+1 mês</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sim-divider"></div>
+
+                <div class="sim-result" id="sim-result">
+                    <span class="sim-result-empty">Selecione as opções acima para ver uma estimativa</span>
+                </div>
+
+                <a class="sim-cta sim-cta--disabled" id="sim-cta" href="#" target="_blank" rel="noreferrer">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.22 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.48-1.48a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+                    </svg>
+                    Receber orçamento via WhatsApp
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <div class="logo footer-logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="2" y="2" width="8" height="8" fill="currentColor"></rect>
+                        <rect x="14" y="2" width="8" height="8" fill="currentColor"></rect>
+                        <rect x="2" y="14" width="8" height="8" fill="currentColor"></rect>
+                        <circle cx="18" cy="18" r="4" fill="#ea361a"></circle>
+                    </svg>
+                    <span>AERO</span>
+                </div>
+                <p>
+                    Captação aérea premium para eventos, rodovias, marcas, obras e produções especiais.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#servicos">Serviços</a>
+                <a href="#portfolio">Portfólio</a>
+                <a href="#contato">Contato</a>
+            </div>
+
+            <div class="footer-contact">
+                <a href="mailto:contato@seudominio.com">contato@seudominio.com</a>
+                <a href="https://wa.me/5500000000000" target="_blank" rel="noreferrer">WhatsApp</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>© <span id="footer-year"></span> AERO. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/split-type"></script>
+    <script src="script.js"></script>
+
+    <!-- LIGHTBOX DA GALERIA -->
+    <div class="lb-backdrop" id="lb-backdrop" role="dialog" aria-modal="true" aria-label="Visualizador de imagem"
+        hidden>
+        <button class="lb-close" id="lb-close" aria-label="Fechar">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+        </button>
+        <button class="lb-nav lb-prev" id="lb-prev" aria-label="Imagem anterior">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M13 4L7 10l6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </button>
+        <div class="lb-img-wrap">
+            <img src="" alt="" class="lb-img" id="lb-img" />
+            <div class="lb-spinner" id="lb-spinner"></div>
+        </div>
+        <button class="lb-nav lb-next" id="lb-next" aria-label="Próxima imagem">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M7 4l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </button>
+        <div class="lb-counter" id="lb-counter">1 / 5</div>
+    </div>
+
+    <!-- SERVICE MODAL -->
+    <div class="service-modal" id="service-modal" aria-hidden="true">
+        <div class="service-modal-overlay" data-modal-close></div>
+        <div class="service-modal-content glass-panel dark-glass">
+            <button class="service-modal-close" data-modal-close aria-label="Fechar modal">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="service-modal-gallery-wrap" id="modal-gallery">
+            </div>
+            <div class="service-modal-body">
+                <h3 id="modal-title">Título</h3>
+                <p id="modal-desc">Descrição</p>
+                <ul id="modal-list" class="service-modal-list">
+                </ul>
+                <a href="#contato" class="btn-primary btn-large modal-cta" data-modal-close>Solicitar atendimento</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="drone-cursor" id="droneCursor" aria-hidden="true">
+        <div class="drone-core"></div>
+        <div class="drone-arm arm-tl"><span class="drone-prop"></span></div>
+        <div class="drone-arm arm-tr"><span class="drone-prop"></span></div>
+        <div class="drone-arm arm-bl"><span class="drone-prop"></span></div>
+        <div class="drone-arm arm-br"><span class="drone-prop"></span></div>
+    </div>
+
+</body>
+
+</html>
